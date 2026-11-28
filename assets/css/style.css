@@ -1541,6 +1541,7 @@ form .button-area {
 .cover-rag  { background: linear-gradient(160deg, #12164a, #3c1e78); }
 .cover-easy { background: linear-gradient(160deg, #083c50, #141e5a); }
 .cover-bus  { background: linear-gradient(160deg, #0a1432, #1e3c78); }
+.cover-jarvis { background: linear-gradient(160deg, #062a2e, #0e5a5f); }
 .work .box .cover h4 {
     font-size: 3.2rem; font-weight: 800; line-height: 1.15; max-width: 62%;
     position: relative; z-index: 1;
