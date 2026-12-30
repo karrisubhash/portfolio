@@ -1,420 +1,497 @@
 <!DOCTYPE html>
 <html lang="en">
-<!--
-  Layout and styles adapted from the open-source "Portfolio-Website" template
-  by Jigar Sable (MIT License). Content © Subhash Karri.
--->
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="keywords" content="Subhash Karri, portfolio, AI engineer, backend developer, Django, computer vision, YOLO, RAG, ANITS, Visakhapatnam" />
     <meta name="description" content="Subhash Karri — Backend, Full Stack & AI/ML developer. Built the AI drone inspection system running at APTRANSCO." />
+    <meta name="theme-color" content="#0c0a0a">
     <meta property="og:title" content="Portfolio | Subhash Karri">
     <meta property="og:description" content="Backend, Full Stack & AI/ML developer — Django, Next.js, computer vision, RAG.">
-    <meta property="og:image" content="./assets/images/profile.jpg">
-
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" crossorigin="anonymous" />
-    <link id="favicon" rel="shortcut icon" href="./assets/images/favicon.png" type="image/png">
+    <meta property="og:image" content="./assets/images/portrait.webp">
     <title>Portfolio | Subhash Karri</title>
+    <style>html { background: #0c0a0a }</style>
+
+    <script>
+        // intro plays unless the visitor prefers reduced motion, opts out with ?intro=0 or deep-links a section
+        (function (root) {
+            root.classList.add('js');
+            if (/[?&]intro=0/.test(location.search) || location.hash.length > 1 ||
+                matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            root.classList.add('intro-on', 'intro-wait');
+            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+            // never leave the page blank if the intro script fails to load
+            addEventListener('load', function () {
+                if (!window.introStarted) root.classList.remove('intro-on', 'intro-wait');
+            });
+        })(document.documentElement);
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@700&family=Inter+Tight:wght@400;500;600;700;800&family=Kaushan+Script&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link id="favicon" rel="shortcut icon" href="./assets/images/favicon.png" type="image/png">
 </head>
 
 <body>
 
-    <!-- navbar starts -->
-    <header>
-        <a href="#home" class="logo"><i class="fas fa-microchip"></i> Subhash Karri</a>
+    <!-- header -->
+    <header class="header">
+        <div class="bar">
+            <a href="#home" class="logo" aria-label="Subhash Karri — home">Subhash</a>
 
-        <div id="menu" class="fas fa-bars" aria-label="Open menu" role="button" tabindex="0"></div>
-        <nav class="navbar">
-            <ul>
-                <li><a class="active" href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#work">Projects</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+            <nav class="nav" id="nav" aria-label="Primary">
+                <a href="#home" class="active">Home</a>
+                <a href="#about">About</a>
+                <a href="#service">Service</a>
+                <a href="#work">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+        </div>
     </header>
-    <!-- navbar ends -->
 
-    <!-- hero section starts -->
-    <section class="home" id="home">
-        <div id="particles-js"></div>
+    <main>
 
-        <div class="content">
-            <h2>Hi There,<br/> I'm <span>Subhash Karri</span></h2>
-            <p>I am into <span class="typing-text"></span></p>
-            <a href="#about" class="btn"><span>About Me</span>
-                <i class="fas fa-arrow-circle-down"></i></a>
-            <div class="socials">
-                <ul class="social-icons">
-                    <li><a class="linkedin" aria-label="LinkedIn" href="https://www.linkedin.com/in/subhash-karri-9250a1324/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a></li>
-                    <li><a class="github" aria-label="GitHub" href="https://github.com/karrisubhash" target="_blank" rel="noopener"><i class="fab fa-github"></i></a></li>
-                    <li><a class="dev" aria-label="LeetCode" href="https://leetcode.com/u/Subhash_karri/" target="_blank" rel="noopener"><i class="fas fa-code"></i></a></li>
-                    <li><a class="instagram" aria-label="Email" href="mailto:karrisubhash643@gmail.com"><i class="fas fa-envelope"></i></a></li>
+    <!-- hero -->
+    <section class="hero" id="home">
+        <canvas class="portrait-canvas" aria-hidden="true"></canvas>
+        <canvas class="photo-canvas" role="img" aria-label="Portrait of Subhash Karri"></canvas>
+        <span class="intro-dot" aria-hidden="true"></span>
+        <h1 class="sr-only">Subhash Karri — Developer portfolio</h1>
+        <div class="hero-word" aria-hidden="true">PORTFOLIO</div>
+        <div class="intro-row">
+            <p><b>Subhash Karri</b> <span>Backend &amp; AI/ML Developer</span></p>
+            <div class="intro-actions">
+                <a href="./assets/Subhash_Karri_Resume.pdf" target="_blank" class="pill-btn">Resume</a>
+                <a href="#contact" class="pill-btn pill-main">Contact</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- about -->
+    <section class="sec about" id="about">
+        <div class="wrap">
+            <p class="eyebrow reveal">01 / About</p>
+            <div class="about-head">
+                <h2 class="big reveal">More than code.<br>Building <span class="red">intelligence.</span></h2>
+                <p class="reveal">I'm Subhash Karri — a backend, full stack and AI/ML developer from Visakhapatnam. I build Django and FastAPI backends, Next.js and React Native front ends and computer-vision models, and I ship them to production. Right now I'm looking for Python/Django backend and AI/ML roles and internships — remote or in India.</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="reveal">
+                    <h3 class="col-title">Expertise &amp; skills</h3>
+
+                    <p class="label-red">Education &amp; learning</p>
+                    <div class="edu">
+                        <h4>B.Tech, Mechanical Engineering</h4>
+                        <time>2024 – 28</time>
+                        <p>ANITS, Visakhapatnam · CGPA 7.65 · Pursuing</p>
+                    </div>
+                    <div class="edu">
+                        <h4>Intermediate (MPC)</h4>
+                        <time>2022 – 24</time>
+                        <p>Sri Chaitanya Junior College, Tuni · 94.5%</p>
+                    </div>
+                    <div class="edu">
+                        <h4>SSC</h4>
+                        <time>2021 – 22</time>
+                        <p>ZPHS, Mangavaram · 88%</p>
+                    </div>
+
+                    <p class="label-red">Backend, AI &amp; tech toolkit</p>
+                    <ul class="chip-list">
+                        <li>Python</li><li>Django</li><li>Django REST</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLite</li>
+                        <li>YOLO</li><li>OpenCV</li><li>NumPy</li><li>RAG · pgvector</li><li>JavaScript</li><li>TypeScript</li>
+                        <li>Next.js</li><li>React Native</li><li>Flutter</li><li>Docker</li><li>Git</li><li>Postman</li><li>C</li><li>HTML &amp; CSS</li>
+                    </ul>
+                    <div class="icon-row" aria-hidden="true">
+                        <i class="devicon-python-plain colored"></i><i class="devicon-django-plain"></i><i class="devicon-postgresql-plain colored"></i><i class="devicon-sqlite-plain colored"></i><i class="devicon-typescript-plain colored"></i><i class="devicon-github-original"></i><i class="devicon-postman-plain colored"></i>
+                    </div>
+                </div>
+
+                <div class="reveal" style="--d:120ms">
+                    <h3 class="col-title">From problem to production</h3>
+                    <ol class="steps">
+                        <li class="step"><span class="n">01</span><span class="mk"></span><div><h4>Discover</h4><p>Understanding the users, the data and the problem the system has to solve.</p></div></li>
+                        <li class="step"><span class="n">02</span><span class="mk"></span><div><h4>Design</h4><p>Mapping schemas, APIs and data flows before a single line ships.</p></div></li>
+                        <li class="step"><span class="n">03</span><span class="mk"></span><div><h4>Build</h4><p>Modular backends, models and interfaces that are easy to extend.</p></div></li>
+                        <li class="step"><span class="n">04</span><span class="mk"></span><div><h4>Validate</h4><p>Measuring what matters — accuracy, latency, load — and fixing what doesn't hold up.</p></div></li>
+                        <li class="step"><span class="n">05</span><span class="mk"></span><div><h4>Deploy</h4><p>Shipping to production and supporting what happens after.</p></div></li>
+                    </ol>
+                </div>
+
+                <aside class="quote-card reveal" style="--d:240ms">
+                    <span class="qm" aria-hidden="true">&ldquo;</span>
+                    <blockquote>From raw data and real-world problems, <em>to production-ready systems.</em></blockquote>
+                    <p class="sig">Subhash</p>
+                    <a href="#contact" class="foot"><span>Let's build<br>something that works</span><i class="fas fa-arrow-right"></i></a>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- journey -->
+    <section class="sec journey" id="journey">
+        <div class="wrap">
+            <p class="eyebrow reveal">02 / The journey</p>
+            <h2 class="sec-title reveal">Keep building. Keep shipping<span class="red">.</span></h2>
+
+            <div class="journey-grid">
+                <div class="jobs">
+                    <article class="job reveal">
+                        <time>May – Jul 2026</time>
+                        <div>
+                            <h3>AI/ML Developer Intern</h3>
+                            <p class="org">APTRANSCO IT Wing · Onsite</p>
+                            <p>Built and deployed an AI drone inspection system with Django, PostgreSQL, YOLO and OpenCV. Integrated the models into modular inference pipelines served through Django REST APIs, in a team of 3 engineers. Also developed CLEAR, APTRANSCO's transmission line inspection app (Flutter), <a href="https://play.google.com/store/apps/details?id=in.gov.aptransco.clear" target="_blank" rel="noopener">live on Google Play</a> with 100+ downloads.</p>
+                        </div>
+                    </article>
+                    <article class="job reveal">
+                        <time>2024 – Now</time>
+                        <div>
+                            <h3>B.Tech Student &amp; Builder</h3>
+                            <p class="org">ANITS, Visakhapatnam</p>
+                            <p>Studying mechanical engineering while building software — seven projects across AI, web and mobile so far.</p>
+                        </div>
+                    </article>
+                    <article class="job reveal">
+                        <time>Ongoing</time>
+                        <div>
+                            <h3>Problem Solver</h3>
+                            <p class="org">LeetCode · Subhash_karri</p>
+                            <p>200+ problems solved — arrays, sliding window, two pointers and dynamic programming.</p>
+                        </div>
+                    </article>
+                    <article class="job job-next reveal">
+                        <time><i class="live-dot"></i> Open</time>
+                        <div>
+                            <h3>Open to opportunities</h3>
+                            <p class="org">Python/Django backend · AI/ML</p>
+                            <p>Looking for roles and internships — remote or in India.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <aside class="miles reveal" style="--d:150ms">
+                    <p class="eyebrow">A few milestones</p>
+                    <p class="big2">Shipped<span class="red">.</span><br><span class="red">Live. Used.</span></p>
+                    <ul>
+                        <li class="mile"><div><b>AI Drone Inspection</b><span>In production at APTRANSCO</span></div></li>
+                        <li class="mile"><div><b>CLEAR on Google Play</b><span>100+ downloads</span></div></li>
+                        <li class="mile"><div><b>200+ problems</b><span>Solved on LeetCode</span></div></li>
+                    </ul>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- service -->
+    <section class="sec service" id="service">
+        <div class="wrap">
+            <p class="eyebrow reveal">03 / Service</p>
+            <h2 class="sec-title reveal">What I can do for you.</h2>
+            <div class="service-grid">
+                <article class="srv reveal">
+                    <i class="fas fa-server" aria-hidden="true"></i>
+                    <h3>Backend development</h3>
+                    <p>Django, DRF and FastAPI services with PostgreSQL, authentication and real-time updates over WebSockets.</p>
+                </article>
+                <article class="srv reveal" style="--d:80ms">
+                    <i class="fas fa-eye" aria-hidden="true"></i>
+                    <h3>Computer vision</h3>
+                    <p>Custom YOLO detection, SAM segmentation and OpenCV pipelines, from the first dataset to deployment.</p>
+                </article>
+                <article class="srv reveal" style="--d:160ms">
+                    <i class="fas fa-file-alt" aria-hidden="true"></i>
+                    <h3>AI applications</h3>
+                    <p>Retrieval-augmented answering with pgvector hybrid search, and LLM features inside real products.</p>
+                </article>
+                <article class="srv reveal" style="--d:240ms">
+                    <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+                    <h3>Web &amp; mobile</h3>
+                    <p>Next.js front ends and Flutter or React Native apps, including offline-first data capture.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- work -->
+    <section class="sec work" id="work">
+        <div class="wrap">
+            <p class="eyebrow reveal">04 / Projects</p>
+            <div class="work-head">
+                <h2 class="sec-title reveal">Work that speaks<span class="red">.</span></h2>
+                <a class="link-arrow reveal" href="https://github.com/karrisubhash" target="_blank" rel="noopener">All work <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="tabs reveal" role="tablist" aria-label="Filter projects">
+                <button class="tab active" role="tab" aria-selected="true" data-filter="all">All <sup>7</sup></button>
+                <button class="tab" role="tab" aria-selected="false" data-filter="ai">AI / ML <sup>4</sup></button>
+                <button class="tab" role="tab" aria-selected="false" data-filter="web">Web <sup>5</sup></button>
+                <button class="tab" role="tab" aria-selected="false" data-filter="mobile">Mobile <sup>2</sup></button>
+            </div>
+
+            <div class="grid-work">
+
+                <article class="card reveal" data-cat="ai web">
+                    <div class="thumb">
+                        <span class="pill"><i class="live-dot"></i> Live</span>
+                        <img src="./assets/images/projects/aptransco.jpg" alt="APTRANSCO command dashboard with detection breakdown and safety score" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-num">01</span>
+                        <div>
+                            <h3><a href="https://drone.aptransco.co.in/" target="_blank" rel="noopener">APTRANSCO AI Drone Inspection</a></h3>
+                            <p class="meta">AI / ML · Web — in production</p>
+                            <p class="desc">End-to-end drone inspection for transmission towers: custom YOLO models, SAM segmentation, thermal analysis, live dashboard, PDF reports and auto-routed maintenance tickets.</p>
+                            <p class="links"><a href="https://drone.aptransco.co.in/" target="_blank" rel="noopener">Live</a><a href="https://github.com/karrisubhash/Aptransco-Drone" target="_blank" rel="noopener">Code</a></p>
+                        </div>
+                        <span class="go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </article>
+
+                <article class="card reveal" data-cat="mobile" style="--d:100ms">
+                    <div class="thumb">
+                        <span class="pill">Mobile</span>
+                        <div class="cover cover-phone">
+                            <div>
+                                <h4>Field<br><span class="red">ready.</span></h4>
+                                <p>Offline-first app for line engineers</p>
+                                <div class="chips"><span>Flutter</span><span>Dart</span><span>Django API</span></div>
+                            </div>
+                            <img class="phone" src="./assets/images/projects/aptransco-app.jpg" alt="" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-num">02</span>
+                        <div>
+                            <h3><a href="https://github.com/karrisubhash/Aptransco_Mobile_Application" target="_blank" rel="noopener">APTRANSCO Mobile Inspection App</a></h3>
+                            <p class="meta">Mobile · Flutter</p>
+                            <p class="desc">Offline-first data capture with a sync queue and offline sign-in, tower and line maps with GPS, photo evidence, defect criticality scoring, and Excel/PDF export. Live on Google Play as CLEAR with 100+ downloads.</p>
+                            <p class="links"><a href="https://play.google.com/store/apps/details?id=in.gov.aptransco.clear" target="_blank" rel="noopener">Google Play</a><a href="https://github.com/karrisubhash/Aptransco_Mobile_Application" target="_blank" rel="noopener">Code</a></p>
+                        </div>
+                        <span class="go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </article>
+
+                <article class="card reveal" data-cat="ai" style="--d:200ms">
+                    <div class="thumb">
+                        <span class="pill">AI Agent</span>
+                        <div class="cover cover-low">
+                            <i class="fas fa-microphone ghost" aria-hidden="true"></i>
+                            <h4>Say it.<br><span class="red">Done.</span></h4>
+                            <div class="chips"><span>LLM Agents</span><span>Whisper</span><span>Python</span></div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-num">03</span>
+                        <div>
+                            <h3><a href="https://github.com/karrisubhash/jarvis" target="_blank" rel="noopener">JARVIS: Voice AI Desktop Agent</a></h3>
+                            <p class="meta">AI · Windows agent</p>
+                            <p class="desc">Executes spoken commands across apps, files, browser workflows, Office documents and system settings. LLM agent loop with Pydantic-validated tools, multi-provider fallback, screen understanding and safety confirmations, plus wake word, Silero VAD, Whisper STT and TTS.</p>
+                            <p class="links"><a href="https://github.com/karrisubhash/jarvis" target="_blank" rel="noopener">Code</a></p>
+                        </div>
+                        <span class="go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </article>
+
+                <article class="card reveal" data-cat="ai web" style="--d:200ms">
+                    <div class="thumb">
+                        <span class="pill">AI</span>
+                        <div class="cover">
+                            <i class="fas fa-file-alt ghost" aria-hidden="true"></i>
+                            <h4>Ask questions.<br>Get <span class="red">cited</span> answers.</h4>
+                            <div class="chips"><span>RAG</span><span>pgvector</span><span>Django</span></div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-num">04</span>
+                        <div>
+                            <h3><a href="https://adi-docs2.koreacentral.cloudapp.azure.com/" target="_blank" rel="noopener">AI Document Intelligence Platform</a></h3>
+                            <p class="meta">AI / ML · RAG</p>
+                            <p class="desc">OCR ingestion, pgvector hybrid search (lexical + vector with RRF fusion) and grounded Q&amp;A with page-level citations. Abstains when the documents can't support an answer. Django, Celery, Redis, React.</p>
+                            <p class="links"><a href="https://adi-docs2.koreacentral.cloudapp.azure.com/" target="_blank" rel="noopener">Live</a><a href="https://github.com/karrisubhash/ai-document-intelligence" target="_blank" rel="noopener">Code</a></p>
+                        </div>
+                        <span class="go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </article>
+
+                <article class="card reveal" data-cat="ai web">
+                    <div class="thumb">
+                        <span class="pill">AI · Web</span>
+                        <div class="cover cover-alt">
+                            <i class="fas fa-clipboard-check ghost" aria-hidden="true"></i>
+                            <h4>Apply<br><span class="red">smarter.</span></h4>
+                            <div class="chips"><span>FastAPI</span><span>Next.js</span><span>LLM</span></div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-num">05</span>
+                        <div>
+                            <h3><a href="https://easyapply-staging-yw0r.onrender.com/" target="_blank" rel="noopener">EasyApply</a></h3>
+                            <p class="meta">AI · Web app + Chrome extension</p>
+                            <p class="desc">AI job-application assistant: resume analysis, explainable job matching, resume tailoring and confidence-based form autofill. FastAPI, PostgreSQL, Next.js, Anthropic / OpenRouter LLM APIs.</p>
+                            <p class="links"><a href="https://easyapply-staging-yw0r.onrender.com/" target="_blank" rel="noopener">Live</a><a href="https://github.com/karrisubhash/easyapply" target="_blank" rel="noopener">Code</a></p>
+                        </div>
+                        <span class="go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </article>
+
+                <article class="card reveal" data-cat="web mobile" style="--d:100ms">
+                    <div class="thumb">
+                        <span class="pill">Real-time</span>
+                        <div class="cover cover-low">
+                            <i class="fas fa-bus ghost" aria-hidden="true"></i>
+                            <h4>Live GPS.<br><span class="red">In real time.</span></h4>
+                            <div class="chips"><span>Django Channels</span><span>React Native</span></div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-num">06</span>
+                        <div>
+                            <h3><a href="https://github.com/karrisubhash/bus_tracker" target="_blank" rel="noopener">Real-Time Bus Tracking</a></h3>
+                            <p class="meta">Web · Mobile · WebSockets</p>
+                            <p class="desc">Multi-role platform for admins, drivers and students: JWT auth, live GPS updates over Django Channels WebSockets, React Native driver app.</p>
+                            <p class="links"><a href="https://youtu.be/i2Xq8YOuVXY" target="_blank" rel="noopener">Demo</a><a href="https://github.com/karrisubhash/bus_tracker" target="_blank" rel="noopener">Code</a></p>
+                        </div>
+                        <span class="go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </article>
+
+                <article class="card reveal" data-cat="web" style="--d:200ms">
+                    <div class="thumb">
+                        <span class="pill">Web</span>
+                        <div class="cover cover-alt">
+                            <i class="fas fa-flask ghost" aria-hidden="true"></i>
+                            <h4>Readings in.<br><span class="red">Results out.</span></h4>
+                            <div class="chips"><span>Django</span><span>Matplotlib</span><span>NumPy</span></div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <span class="card-num">07</span>
+                        <div>
+                            <h3><a href="https://mpvirtuallab.pythonanywhere.com/" target="_blank" rel="noopener">Manufacturing Process Lab</a></h3>
+                            <p class="meta">Web · Django</p>
+                            <p class="desc">Foundry and welding lab experiments — sieve analysis, moisture and clay content, green compression, weld joints: step-by-step calculations, auto-plotted graphs, results emailed.</p>
+                            <p class="links"><a href="https://mpvirtuallab.pythonanywhere.com/" target="_blank" rel="noopener">Live</a><a href="https://github.com/karrisubhash/Manufacturing-Process-Lab" target="_blank" rel="noopener">Code</a></p>
+                        </div>
+                        <span class="go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="tools reveal">
+                <p class="tools-label"><span class="eyebrow">Built with</span>The tools I trust</p>
+                <ul class="tools-row">
+                    <li><i class="devicon-python-plain colored" aria-hidden="true"></i><span>Python</span></li>
+                    <li><i class="devicon-django-plain" aria-hidden="true"></i><span>Django</span></li>
+                    <li><i class="devicon-fastapi-plain colored" aria-hidden="true"></i><span>FastAPI</span></li>
+                    <li><i class="devicon-postgresql-plain colored" aria-hidden="true"></i><span>PostgreSQL</span></li>
+                    <li><i class="devicon-opencv-plain colored" aria-hidden="true"></i><span>OpenCV</span></li>
+                    <li><i class="devicon-numpy-plain colored" aria-hidden="true"></i><span>NumPy</span></li>
+                    <li><i class="devicon-nextjs-plain" aria-hidden="true"></i><span>Next.js</span></li>
+                    <li><i class="devicon-react-original colored" aria-hidden="true"></i><span>React Native</span></li>
+                    <li><i class="devicon-flutter-plain colored" aria-hidden="true"></i><span>Flutter</span></li>
+                    <li><i class="devicon-docker-plain colored" aria-hidden="true"></i><span>Docker</span></li>
+                    <li><i class="devicon-git-plain colored" aria-hidden="true"></i><span>Git</span></li>
                 </ul>
             </div>
         </div>
-        <div class="image">
-            <img draggable="false" class="tilt" src="./assets/images/profile.jpg" alt="Subhash Karri">
-        </div>
     </section>
-    <!-- hero section ends -->
 
-    <!-- about section starts -->
-    <section class="about" id="about">
-        <h2 class="heading"><i class="fas fa-user-alt"></i> About <span>Me</span></h2>
-
-        <div class="row">
-            <div class="image">
-                <img draggable="false" class="tilt" src="./assets/images/profile.jpg" alt="Subhash Karri">
+    <!-- process: wireframe to live -->
+    <section class="sec process" id="process">
+        <div class="wrap process-grid">
+            <div>
+                <p class="eyebrow reveal">Under the hood</p>
+                <h2 class="big reveal">From<br>blueprint<span class="red">.</span><br><span class="red">To live.</span></h2>
+                <p class="lead reveal">One system, every layer of thinking. Drag the handle to watch a grey-box blueprint turn into the command dashboard now running at APTRANSCO.</p>
+                <p class="meta-list reveal">APTRANSCO AI Drone Inspection / 2026<br><span>Django · PostgreSQL · YOLO · OpenCV</span></p>
             </div>
-            <div class="content">
-                <h3>I'm Subhash</h3>
-                <span class="tag">Backend, Full Stack &amp; AI/ML Developer</span>
 
-                <p>I'm a backend and full stack developer who also builds AI systems — from Django and FastAPI backends to Next.js and React Native front ends to computer-vision models — and I ship them to production. During my internship at APTRANSCO (Andhra Pradesh Transmission Corporation), I engineered an end-to-end AI drone inspection system with Django, PostgreSQL and custom YOLO models that reached 92% mAP — it now runs on APTRANSCO's production servers.</p>
-                <p>I'm a B.Tech student at ANITS, Visakhapatnam, and I've built 6 projects in total — including a RAG document chatbot, an AI job-application assistant, a Flutter field-inspection app for APTRANSCO and a real-time bus tracking platform. I'm looking for Python/Django backend and AI/ML roles and internships — remote or in India.</p>
-
-                <div class="box-container">
-                    <div class="box">
-                        <p><span> email : </span> karrisubhash643@gmail.com</p>
-                        <p><span> place : </span> Visakhapatnam, Andhra Pradesh, India</p>
+            <div class="compare-wrap reveal">
+                <div class="compare">
+                    <img class="compare-live" src="./assets/images/projects/aptransco.jpg" alt="Live APTRANSCO command dashboard" loading="lazy" draggable="false">
+                    <div class="compare-wire" aria-hidden="true"></div>
+                    <span class="compare-tag tag-wire" aria-hidden="true">Wireframe</span>
+                    <span class="compare-tag tag-live" aria-hidden="true">Live</span>
+                    <div class="compare-handle">
+                        <span class="compare-knob" role="slider" tabindex="0" aria-label="Reveal wireframe" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i class="fas fa-chevron-left"></i><i class="fas fa-chevron-right"></i></span>
                     </div>
                 </div>
-
-                <div class="resumebtn">
-                    <a href="./assets/Subhash_Karri_Resume.pdf" target="_blank" class="btn"><span>Resume</span>
-                        <i class="fas fa-chevron-right"></i></a>
+                <div class="compare-foot">
+                    <span>Drag to see the process</span>
+                    <span class="track" aria-hidden="true"></span>
+                    <a href="https://drone.aptransco.co.in/" target="_blank" rel="noopener">drone.aptransco.co.in <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
         </div>
     </section>
-    <!-- about section ends -->
 
-    <!-- skills section starts -->
-    <section class="skills" id="skills">
-        <h2 class="heading"><i class="fas fa-laptop-code"></i> Skills &amp; <span>Abilities</span></h2>
-        <div class="container">
-            <div class="row" id="skillsContainer"></div>
+    <!-- contact -->
+    <section class="sec contact" id="contact">
+        <div class="wrap">
+            <div class="contact-grid">
+                <div>
+                    <p class="eyebrow reveal">05 / Contact</p>
+                    <h2 class="big reveal">Let's build<br>together</h2>
+                    <p class="lead reveal">Hiring for a backend or AI/ML role, or have a project in mind? Let's make something people rely on.</p>
+                    <a class="start reveal" href="mailto:karrisubhash643@gmail.com"><span class="ring"><i class="fas fa-arrow-right"></i></span> Start a conversation</a>
+                </div>
+
+                <ul class="c-list reveal" style="--d:120ms">
+                    <li><a href="mailto:karrisubhash643@gmail.com"><i class="ic fas fa-envelope"></i><span><small>Email</small><strong>karrisubhash643@gmail.com</strong></span><i class="arr fas fa-arrow-right"></i></a></li>
+                    <li><a href="tel:+916301998030"><i class="ic fas fa-phone-alt"></i><span><small>Phone</small><strong>+91 63019 98030</strong></span><i class="arr fas fa-arrow-right"></i></a></li>
+                    <li><a href="https://www.linkedin.com/in/subhash-karri-9250a1324/" target="_blank" rel="noopener"><i class="ic fab fa-linkedin-in"></i><span><small>LinkedIn</small><strong>subhash-karri</strong></span><i class="arr fas fa-arrow-right"></i></a></li>
+                    <li><a href="https://github.com/karrisubhash" target="_blank" rel="noopener"><i class="ic fab fa-github"></i><span><small>GitHub</small><strong>karrisubhash</strong></span><i class="arr fas fa-arrow-right"></i></a></li>
+                    <li><a href="https://leetcode.com/u/Subhash_karri/" target="_blank" rel="noopener"><i class="ic fas fa-code"></i><span><small>LeetCode</small><strong>Subhash_karri</strong></span><i class="arr fas fa-arrow-right"></i></a></li>
+                    <li><a href="./assets/Subhash_Karri_Resume.pdf" target="_blank"><i class="ic fas fa-file-alt"></i><span><small>Resume</small><strong>Download PDF</strong></span><i class="arr fas fa-arrow-right"></i></a></li>
+                    <li><div class="row"><i class="ic fas fa-map-marker-alt"></i><span><small>Based in</small><strong>Visakhapatnam, India</strong></span></div></li>
+                </ul>
+
+                <a class="preview reveal" style="--d:240ms" href="https://drone.aptransco.co.in/" target="_blank" rel="noopener" aria-label="Open the live APTRANSCO inspection system">
+                    <img src="./assets/images/projects/aptransco.jpg" alt="" loading="lazy">
+                    <span class="lbl">Featured · Live</span>
+                    <span class="txt">Built.<br><span class="red">Shipped.</span></span>
+                    <span class="play"><i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+
+            <form id="contact-form" class="form reveal">
+                <p class="form-lbl">Tell me about your project</p>
+                <label class="field"><span class="sr-only">Name</span><input type="text" name="name" placeholder="Name" required autocomplete="name"></label>
+                <label class="field"><span class="sr-only">Email</span><input type="email" name="email" placeholder="Email" required autocomplete="email"></label>
+                <label class="field field-wide"><span class="sr-only">Message</span><textarea name="message" rows="1" placeholder="Message" required></textarea></label>
+                <button type="submit" class="btn-solid">Send <i class="fas fa-paper-plane"></i></button>
+            </form>
         </div>
     </section>
-    <!-- skills section ends -->
 
-    <!-- education section starts -->
-    <section class="education" id="education">
-        <h1 class="heading"><i class="fas fa-graduation-cap"></i> My <span>Education</span></h1>
-        <p class="qoute">Education is not the learning of facts, but the training of the mind to think.</p>
+    </main>
 
-        <div class="box-container">
-            <div class="box">
-                <div class="image edu-icon edu-1"><i class="fas fa-university"></i></div>
-                <div class="content">
-                    <h3>B.Tech in Mechanical Engineering</h3>
-                    <p>Anil Neerukonda Institute of Technology and Sciences (ANITS), Visakhapatnam</p>
-                    <h4>2024-2028 | Pursuing | CGPA 7.65</h4>
-                </div>
-            </div>
-
-            <div class="box">
-                <div class="image edu-icon edu-2"><i class="fas fa-book-open"></i></div>
-                <div class="content">
-                    <h3>Intermediate (MPC)</h3>
-                    <p>Sri Chaitanya Junior College, Tuni</p>
-                    <h4>2022-2024 | Completed | 94.5%</h4>
-                </div>
-            </div>
-
-            <div class="box">
-                <div class="image edu-icon edu-3"><i class="fas fa-school"></i></div>
-                <div class="content">
-                    <h3>SSC</h3>
-                    <p>ZPHS, Mangavaram</p>
-                    <h4>2021-2022 | Completed | 88%</h4>
-                </div>
+    <!-- footer -->
+    <footer class="footer">
+        <div class="wrap">
+            <a href="#home" class="logo">Subhash</a>
+            <p>&copy; <span id="year">2026</span> Subhash Karri. Designed &amp; built in Visakhapatnam. <button type="button" class="replay-intro"><i class="fas fa-redo-alt"></i> Replay the intro</button></p>
+            <div class="socials">
+                <a href="https://www.linkedin.com/in/subhash-karri-9250a1324/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/karrisubhash" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://leetcode.com/u/Subhash_karri/" target="_blank" rel="noopener" aria-label="LeetCode"><i class="fas fa-code"></i></a>
+                <a href="mailto:karrisubhash643@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                <a href="#home" class="top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
             </div>
         </div>
-    </section>
-    <!-- education section ends -->
+    </footer>
 
-    <!-- work project section starts -->
-    <section class="work" id="work">
-        <h2 class="heading"><i class="fas fa-laptop-code"></i> Projects <span>Made</span></h2>
-
-        <div class="box-container">
-
-            <div class="box tilt">
-                <img draggable="false" src="./assets/images/projects/aptransco.jpg" alt="APTRANSCO AI Drone Inspection System dashboard" />
-                <div class="content">
-                    <div class="tag">
-                        <h3>APTRANSCO AI Drone Inspection</h3>
-                    </div>
-                    <div class="desc">
-                        <p>End-to-end drone inspection platform for transmission towers: custom YOLO models (92% mAP), SAM segmentation, thermal analysis, live dashboard, PDF reports and auto-routed maintenance tickets. In production.</p>
-                        <div class="btns">
-                            <a href="https://drone.aptransco.in/" class="btn" target="_blank" rel="noopener"><i class="fas fa-eye"></i> View</a>
-                            <a href="https://github.com/karrisubhash/Aptransco-Drone" class="btn" target="_blank" rel="noopener">Code <i class="fas fa-code"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="box tilt">
-                <div class="cover cover-app" role="img" aria-label="APTRANSCO field inspection mobile app">
-                    <img class="phone" src="./assets/images/projects/aptransco-app.jpg" alt="" draggable="false">
-                    <h4>APTRANSCO Inspection App</h4>
-                    <p>Offline-first app for line engineers</p>
-                    <div class="chips"><span>Flutter</span><span>Dart</span><span>Django API</span></div>
-                </div>
-                <div class="content">
-                    <div class="tag">
-                        <h3>APTRANSCO Mobile Inspection App</h3>
-                    </div>
-                    <div class="desc">
-                        <p>Flutter field app for transmission-line inspections: offline-first data capture with a sync queue and offline sign-in, tower and line maps with GPS, photo evidence, defect criticality scoring, and Excel/PDF report export.</p>
-                        <div class="btns">
-                            <a href="https://github.com/karrisubhash/Aptransco_Mobile_Application" class="btn" target="_blank" rel="noopener">Code <i class="fas fa-code"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="box tilt">
-                <div class="cover cover-rag" role="img" aria-label="AI Document Intelligence Chatbot">
-                    <i class="fas fa-file-alt cover-icon" aria-hidden="true"></i>
-                    <h4>AI Document Intelligence</h4>
-                    <p>Ask questions. Get cited answers.</p>
-                    <div class="chips"><span>RAG</span><span>FAISS</span><span>Python</span></div>
-                </div>
-                <div class="content">
-                    <div class="tag">
-                        <h3>AI Document Intelligence Chatbot</h3>
-                    </div>
-                    <div class="desc">
-                        <p>RAG assistant that answers questions about uploaded PDFs using sentence-transformer embeddings and FAISS search, with file- and page-level citations. Rejects questions the documents can't support.</p>
-                        <div class="btns">
-                            <a href="https://github.com/karrisubhash/ai-document-intelligence" class="btn" target="_blank" rel="noopener">Code <i class="fas fa-code"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="box tilt">
-                <div class="cover cover-easy" role="img" aria-label="EasyApply AI job application assistant">
-                    <i class="fas fa-clipboard-check cover-icon" aria-hidden="true"></i>
-                    <h4>EasyApply</h4>
-                    <p>AI job-application assistant</p>
-                    <div class="chips"><span>FastAPI</span><span>Next.js</span><span>OpenAI</span></div>
-                </div>
-                <div class="content">
-                    <div class="tag">
-                        <h3>EasyApply</h3>
-                    </div>
-                    <div class="desc">
-                        <p>AI job-application assistant (web app + Chrome extension): resume analysis, explainable job matching, resume tailoring and confidence-based form autofill. FastAPI, Next.js, OpenAI API.</p>
-                        <div class="btns">
-                            <a href="https://github.com/VishvakarmaLabs/EasyApply" class="btn" target="_blank" rel="noopener">Code <i class="fas fa-code"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="box tilt">
-                <div class="cover cover-bus" role="img" aria-label="Real-time bus tracking platform">
-                    <i class="fas fa-bus cover-icon" aria-hidden="true"></i>
-                    <h4>Real-Time Bus Tracking</h4>
-                    <p>Live GPS over WebSockets</p>
-                    <div class="chips"><span>Django</span><span>Channels</span><span>React Native</span></div>
-                </div>
-                <div class="content">
-                    <div class="tag">
-                        <h3>Real-Time Bus Tracking Platform</h3>
-                    </div>
-                    <div class="desc">
-                        <p>Multi-role platform for admins, drivers and students: JWT auth, sub-200ms GPS updates over Django Channels WebSockets, 100+ concurrent users, React Native driver app.</p>
-                        <div class="btns">
-                            <a href="https://youtu.be/i2Xq8YOuVXY" class="btn" target="_blank" rel="noopener"><i class="fas fa-eye"></i> Demo</a>
-                            <a href="https://github.com/karrisubhash/bus_tracker" class="btn" target="_blank" rel="noopener">Code <i class="fas fa-code"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="box tilt">
-                <div class="cover cover-lab" role="img" aria-label="Manufacturing Process Lab portal">
-                    <i class="fas fa-flask cover-icon" aria-hidden="true"></i>
-                    <h4>Manufacturing Process Lab</h4>
-                    <p>Lab experiments, calculated and emailed</p>
-                    <div class="chips"><span>Django</span><span>Matplotlib</span><span>NumPy</span></div>
-                </div>
-                <div class="content">
-                    <div class="tag">
-                        <h3>Manufacturing Process Lab Portal</h3>
-                    </div>
-                    <div class="desc">
-                        <p>Django web app for foundry and welding lab experiments (sieve analysis, moisture and clay content, green compression, weld joints): enter readings, get step-by-step calculations, auto-plotted graphs and results emailed.</p>
-                        <div class="btns">
-                            <a href="https://github.com/karrisubhash/Manufacturing-Process-Lab" class="btn" target="_blank" rel="noopener">Code <i class="fas fa-code"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="viewall">
-            <a href="https://github.com/karrisubhash" class="btn" target="_blank" rel="noopener"><span>View All</span>
-                <i class="fas fa-arrow-right"></i></a>
-        </div>
-    </section>
-    <!-- work project section ends -->
-
-    <!-- experience section starts -->
-    <section class="experience" id="experience">
-        <h2 class="heading"><i class="fas fa-briefcase"></i> Experience &amp; <span>Achievements</span></h2>
-
-        <div class="timeline">
-
-            <div class="container right">
-                <div class="content">
-                    <div class="tag">
-                        <h2>APTRANSCO IT Wing</h2>
-                    </div>
-                    <div class="desc">
-                        <h3>AI/ML Developer Intern (Onsite)</h3>
-                        <p>May 2026 - July 2026</p>
-                        <p>Built and deployed an AI drone inspection system (Django, PostgreSQL, YOLO, OpenCV). Cut end-to-end processing latency by 40% with modular DRF inference pipelines. Team of 3 engineers.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="container left">
-                <div class="content">
-                    <div class="tag">
-                        <h2>Model Performance</h2>
-                    </div>
-                    <div class="desc">
-                        <h3>92% mAP Detection Model</h3>
-                        <p>Trained custom YOLO object-detection models across multiple transmission-line defect categories, now running in production.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="container right">
-                <div class="content">
-                    <div class="tag">
-                        <h2>Problem Solving</h2>
-                    </div>
-                    <div class="desc">
-                        <h3>170+ LeetCode Problems</h3>
-                        <p>Arrays, sliding window, two pointers and dynamic programming.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="container left">
-                <div class="content">
-                    <div class="tag">
-                        <h2>Shipping</h2>
-                    </div>
-                    <div class="desc">
-                        <h3>6 Projects Built</h3>
-                        <p>From a production AI system to a RAG chatbot, an AI job assistant, a Flutter field-inspection app, a real-time tracking platform and a lab portal.</p>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-    <!-- experience section ends -->
-
-    <!-- contact section starts -->
-    <section class="contact" id="contact">
-        <h2 class="heading"><i class="fas fa-headset"></i> Get in <span>Touch</span></h2>
-        <div class="container">
-            <div class="content">
-                <div class="image-box">
-                    <img draggable="false" src="./assets/images/contact.png" alt="">
-                </div>
-                <form id="contact-form">
-                    <div class="form-group">
-                        <div class="field">
-                            <input type="text" name="name" placeholder="Name" required>
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div class="field">
-                            <input type="email" name="email" placeholder="Email" required>
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="field">
-                            <input type="text" name="phone" placeholder="Phone">
-                            <i class="fas fa-phone-alt"></i>
-                        </div>
-                        <div class="message">
-                            <textarea placeholder="Message" name="message" required></textarea>
-                            <i class="fas fa-comment-dots"></i>
-                        </div>
-                    </div>
-                    <div class="button-area">
-                        <button type="submit">Submit <i class="fa fa-paper-plane"></i></button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </section>
-    <!-- contact section ends -->
-
-    <!-- footer section starts -->
-    <section class="footer">
-        <div class="box-container">
-            <div class="box">
-                <h3>Subhash's Portfolio</h3>
-                <p>Thank you for visiting my personal portfolio website. Connect with me over socials. <br/> <br/> Keep Rising 🚀</p>
-            </div>
-
-            <div class="box">
-                <h3>quick links</h3>
-                <a href="#home"><i class="fas fa-chevron-circle-right"></i> home</a>
-                <a href="#about"><i class="fas fa-chevron-circle-right"></i> about</a>
-                <a href="#skills"><i class="fas fa-chevron-circle-right"></i> skills</a>
-                <a href="#education"><i class="fas fa-chevron-circle-right"></i> education</a>
-                <a href="#work"><i class="fas fa-chevron-circle-right"></i> projects</a>
-                <a href="#experience"><i class="fas fa-chevron-circle-right"></i> experience</a>
-            </div>
-
-            <div class="box">
-                <h3>contact info</h3>
-                <p> <i class="fas fa-phone"></i>+91 6301998030</p>
-                <p class="lower"> <i class="fas fa-envelope"></i>karrisubhash643@gmail.com</p>
-                <p> <i class="fas fa-map-marked-alt"></i>Visakhapatnam, India</p>
-                <div class="share">
-                    <a href="https://www.linkedin.com/in/subhash-karri-9250a1324/" class="fab fa-linkedin" aria-label="LinkedIn" target="_blank" rel="noopener"></a>
-                    <a href="https://github.com/karrisubhash" class="fab fa-github" aria-label="GitHub" target="_blank" rel="noopener"></a>
-                    <a href="mailto:karrisubhash643@gmail.com" class="fas fa-envelope" aria-label="Mail"></a>
-                    <a href="https://leetcode.com/u/Subhash_karri/" class="fas fa-code" aria-label="LeetCode" target="_blank" rel="noopener"></a>
-                </div>
-            </div>
-        </div>
-
-        <h1 class="credit">Designed with <i class="fa fa-heart pulse"></i> by Subhash</h1>
-    </section>
-    <!-- footer section ends -->
-
-    <!-- scroll top btn -->
-    <a href="#home" aria-label="Scroll to top" class="fas fa-angle-up" id="scroll-top"></a>
-
-    <!-- ==== JS CDNs ==== -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.5/typed.min.js"></script>
-    <script src="./assets/js/particles.min.js"></script>
-    <script src="./assets/js/app.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/scrollReveal.js/4.0.9/scrollreveal.min.js"></script>
     <script src="./assets/js/script.js"></script>
+    <script src="./assets/js/portrait-data.js"></script>
+    <script src="./assets/js/intro.js"></script>
 </body>
 
 </html>
